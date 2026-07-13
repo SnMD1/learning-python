@@ -61,16 +61,17 @@ def endScript():
 
     answer = input("wanna go again? (Y/N): ")
 
-    if answer == "Y" or "y" or "YES" or "Yes":
+    if answer == "Y" or answer == "y" or answer == "YES" or answer == "Yes": # Should be simplified with a function later
         print("allright, here we go again")
         restart = True
         
-    elif answer == "N" or "n" or "NO" or "No":
+    elif answer == "N" or answer == "n" or answer == "NO" or answer == "No":
         print("Ok, I'll just take a break then >.>")
         restart = False
 
     else:
         answerCount = 1
+        restart = False
 
     if restart == True:
         print("Restarting")
@@ -83,15 +84,7 @@ def endScript():
 
 # This part makes the dialogue for the end if unusable inputs are used for the endScript() function [WORK IN PROGRESS]
 def endDialogue(answerCount, programName):
-    if not answerCount == int: 
-        print("Error 404")
-        #ERRHANDLER
-
-    elif answerCount == 0:
-        print("Ending")
-        #END SCRIPT
-
-    elif answerCount == 1:
+    if answerCount == 1:
         print("wth does that mean?")
         print("(hint: The instructions were pretty simple you know. Just enter Y or N...)")
         print()
@@ -106,11 +99,11 @@ def endDialogue(answerCount, programName):
         print(f"(hint: oh no. {programName} is getting upset. {programName} never gets upset. This is bad. I would just cut my losses at this point - type N and press ENTER)")
     
     elif answerCount > 3:
-        print(f"{programName} i s   e n t e r i n g   s e l f   d e s t r u c t   m o d e")
+        print(f"{programName}   i s   e n t e r i n g   s e l f   d e s t r u c t   m o d e")
         print("a l l   i n t e g e r s   d e v i s i b l e   b y   3 ,   5 ,   o r   b o t h   w i l l   b e   r e m o v e d   f r o m   a l l   d a t a b a s e s")
         print("i n i t i a l i z i n g")
         print("d e l e t i o n   b e g i n s   i n")
-        print("6")
+        print("7")
         print("4")
         print("2")
         print("1")
@@ -120,4 +113,5 @@ def endDialogue(answerCount, programName):
 
         #END FUNCTION
 
-    answer = input("Let's try again :)) (Y/N): ")
+    if answerCount < 1 and not answerCount > 3:
+        answer = input("Let's try again :)) (Y/N): ")

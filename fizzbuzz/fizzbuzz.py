@@ -28,6 +28,5 @@ answerCount = endScript()
 
 # Supposed to run the dialogue loop
 # Doesn't work quite yet
-while answerCount > 0:
-    endDialogue(answerCount, programName)
+endDialogue(answerCount, programName)
 
