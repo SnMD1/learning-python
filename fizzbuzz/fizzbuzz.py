@@ -1,32 +1,43 @@
 # First crack at FizzBuzz
 # WORK IN PROGRESS
-programName = "FizzBuzzter1.0"
+program_name = "FizzBuzzter1.0"
 
 # Imports (I recon there must be a smarter way to do this, but I don't know how yet)
-from fizzbuzz_utils import welcomeMessage
-from fizzbuzz_utils import userInput
-from fizzbuzz_utils import evaluateInput
-from fizzbuzz_utils import dataOverview
-from fizzbuzz_utils import endScript
-from fizzbuzz_utils import endDialogue
+from fizzbuzz_utils import welcome_message
+from fizzbuzz_utils import user_input
+from fizzbuzz_utils import evaluate_input
+from fizzbuzz_utils import data_overview
+from fizzbuzz_utils import restart_status
+from fizzbuzz_utils import dialogue_picker
 
 # Initial startup promt
-welcomeMessage(programName)
+welcome_message(program_name)
 
 # User inputs set the desired range
-startValue, endValue = userInput()
+start_value, end_value = user_input()
 
 # FizzBuzz start
-amountBuzz, amountFizz, amountFizzBuzz = evaluateInput(startValue, endValue)
+amount_buzz, amount_fizz, amount_fizzbuzz = evaluate_input(start_value, end_value)
 
 # Prints an overview of the data from the operation
-dataOverview(amountBuzz, amountFizz, amountFizzBuzz)
+data_overview(amount_buzz, amount_fizz, amount_fizzbuzz)
 
 # Funny little dialogue in the end, that let's you go again with another range
-# This part is not yet finished
-answerCount = endScript()
+status = restart_status()
+bad_answer_count = 0
 
-# Supposed to run the dialogue loop
-# Doesn't work quite yet
-endDialogue(answerCount, programName)
+while status == "invalid":
+    while bad_answer_count < 3:
+        dialogue_picker(bad_answer_count, program_name)
+
+        bad_answer_count = bad_answer_count + 1
+
+        if not bad_answer_count == 2:
+            restart_status() 
+
+#while restart_status() == "invalid":
+    
+    #dialogue_picker(bad_answer_count, program_name)
+    
+    #print("invalid answer") # this line should start the dialogue loop
 
