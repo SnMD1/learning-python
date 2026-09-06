@@ -1,5 +1,3 @@
-POSITIONS = ["one", "ten", "hundred", "thousand", "", "", ""]
-
 # Splits the given number into a list of numbers (ex. 4352 = [2, 5, 3, 4])
 def split_num(num, base):
     result = []
@@ -26,10 +24,10 @@ def translate_ones(ones, tens):
     name_ones = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
      
     if tens == 0:
-        result = name_ones[ones]
+        result = f" {name_ones[ones]}"
 
     elif tens == 1:
-        result = name_ones[0]
+        result = f" {name_ones[0]}"
 
     else:
         result = f"-{name_ones[ones]}"
@@ -56,7 +54,7 @@ def translate_tens(ones, tens):
 # Translates the rest of the digits to text
 def translate_hundreds_up(lis):
     names_hundred_up = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
-    positions_hundred_up = POSITIONS[2:]
+    positions_hundred_up = ["hundred", "thousand", "", "", ""]
 
     lis_hundred_up = lis[2:]
     
@@ -87,7 +85,7 @@ def translate_to_txt(lis):
         string = ones
 
     elif len(lis) == 2:
-        string = f"{ones}{tens}"
+        string = f"{tens}{ones}"
 
     elif len(lis) > 2:
         string = f"{rest}and{tens}{ones}" #Spaces already in {tens} and {ones} 
