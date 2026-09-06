@@ -45,10 +45,10 @@ def translate_tens(ones, tens):
     result = ""
 
     if tens == 1:
-        result = name_teens[ones]
+        result = f" {name_teens[ones]}"
 
     else:
-        result = name_tens[tens]
+        result = f" {name_tens[tens]}"
     
     return result
 
@@ -99,9 +99,10 @@ def main(chosen_number):
     
     chosen_base = 10
 
-    #print("running function...")
-    #print(f"Chosen number is: {chosen_number}")
-    #print("")
+    if __name__ == "__main__":
+        print("running function...")
+        print(f"Chosen number is: {chosen_number}")
+        print("")
     
     split_number = split_num(chosen_number, chosen_base)
 
